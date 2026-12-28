@@ -1,0 +1,7 @@
+Records read: 24
+T01 PASS: 0 problems; total 24 of 24
+T02 PASS: line 2: missing asset
+T03 PASS: line 26: duplicate event_id EVENT-0001
+LAB-01: 8 events
+LAB-02: 10 events
+LAB-03: 6 events

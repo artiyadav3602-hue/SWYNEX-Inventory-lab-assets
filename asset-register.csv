@@ -1,0 +1,4 @@
+asset,owner,event_count,services,low,medium,high,event_types,allow,deny,review
+LAB-01,Not supplied,8,Consultation; Installation,2,3,3,access_denied; configuration_change; login,1,2,5
+LAB-02,Not supplied,10,Consultation; Installation; Repair,6,0,4,access_denied; configuration_change; login,5,1,4
+LAB-03,Not supplied,6,Installation; Repair,2,1,3,access_denied; configuration_change; login,1,2,3

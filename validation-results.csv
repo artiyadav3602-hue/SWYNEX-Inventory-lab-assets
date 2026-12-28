@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,No problems; register total equals records read,0 problems; total 24 of 24,PASS,validation-log.txt
+T02,Missing or empty input,Rejected with 'missing asset',line 2: missing asset,PASS,validation-log.txt
+T03,Constraint violation,Rejected with 'duplicate event_id',line 26: duplicate event_id EVENT-0001,PASS,validation-log.txt
