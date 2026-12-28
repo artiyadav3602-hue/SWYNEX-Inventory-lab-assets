@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Likely false positive,Likely false positive,PASS,"synthetic input {'event_id': 'SYN-1', 'asset': 'LAB-99', 'service': 'Repair', 'severity': 'low', 'event_type': 'login', 'decision': 'allow'} -> Allowed, low severity"
+T02,Missing or empty input,Invalid record,Invalid record,PASS,"synthetic input {'event_id': 'SYN-1', 'asset': '', 'service': 'Repair', 'severity': 'low', 'event_type': 'login', 'decision': 'allow'} -> Missing: asset"
+T03,Constraint violation,Invalid record,Invalid record,PASS,"synthetic input {'event_id': 'SYN-1', 'asset': 'LAB-99', 'service': 'Repair', 'severity': 'critical', 'event_type': 'login', 'decision': 'allow'} -> Unknown severity: critical"
