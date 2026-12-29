@@ -1,38 +1,24 @@
-# Task 2: Analyze supplied network logs
+# SWYNEX Task 1: Inventory Lab Assets
 
-Simulated practice lab audit. All data is fictional.
+Simulated, authorized practice lab audit. All data is fictional.
 
-## Workflow (original to output)
-`practice-data(1).csv` (never edited) -> `analyze_logs.py` -> `output/`
-- `log_analysis.csv`: each alert, grouped by asset, with classification and reason
-- `asset_summary.csv`: counts per asset
-- `validation_results.csv`: three test cases
+## Workflow
+`practice-data.csv` (original, unchanged) -> `make_register.py` -> `asset-register.csv`
 
-## Setup and run
-Python 3.8 or later, no extra packages. Put both files in one folder:
+## How to run
+Put `practice-data.csv` in the same folder and run `python make_register.py` (Python 3, no extra packages).
 
-    py analyze_logs.py "practice-data (1).csv"
+## Files
+- `practice-data.csv`, `data-dictionary.csv`: supplied inputs
+- `asset-register.csv`: one row per asset
+- `validation-results.csv`, `validation-log.txt`: test evidence
 
-## Rules (first match wins)
-1. Missing field, duplicate event_id, or unknown severity/decision: Invalid record
-2. deny: Confirmed (denied)
-3. review: Needs review
-4. allow on an access-denied event: Needs review (conflicting)
-5. allow with high severity: Needs review
-6. allow with low or medium severity: Likely false positive
+## Assumptions and decisions
+- Each input row is one event, not one asset, so rows are grouped by `asset`.
+- `event_id` must be unique and no field may be empty.
+- Missing values are never filled in; bad input is rejected.
 
-## Results (24 records)
-| Asset | Total | Likely false positive | Denied | Needs review |
-|---|---|---|---|---|
-| LAB-01 | 8 | 0 | 2 | 6 |
-| LAB-02 | 10 | 2 | 1 | 7 |
-| LAB-03 | 6 | 1 | 2 | 3 |
-
-## Validation
-T01 normal input, T02 missing asset, T03 unknown severity. These use synthetic records
-defined in the script. Expected, observed and evidence are in `output/validation_results.csv`.
-
-## Assumptions and limitations
-- The data has no ground-truth label, so "likely false positive" is a rule-based judgement, not proof.
-- There are no timestamps or IP addresses, so repeated or correlated activity cannot be checked.
-- "Denied" means the event was blocked, not that an attack was proven.
+## Limitations
+- The supplied data has no owner field, so owner is recorded as `Not supplied`.
+- No asset type, IP address or location is available.
+- Severity and decision counts describe fictional events only; they are not a risk assessment.
